@@ -68,7 +68,7 @@ jobs:
       run: |
           # No --verbose on 3.7: with xdist < 3.6 it can make xdist run tests outside the main thread
           python3 -m pytest -x ${{ matrix.python-version != '3.7' && '--verbose' || '' }} --dist worksteal -n4
-    - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
       if: ${{ matrix.python-version == '3.14' }}
       with:
         name: coverage-${{ matrix.os }}-python${{ matrix.python-version }}
@@ -101,7 +101,7 @@ jobs:
           COVERAGE: true
       run: |
           share/spack/qa/run-shell-tests
-    - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
       with:
         name: coverage-shell
         path: coverage
@@ -219,7 +219,7 @@ jobs:
           COVERAGE_FILE: coverage/.coverage-clingo-${{ matrix.variant }}
       run: |
         python3 -m pytest --verbose --cov --cov-config=pyproject.toml -x -n3 --dist worksteal lib/spack/spack/test/concretization/
-    - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
       with:
         name: coverage-clingo-${{ matrix.variant }}
         path: coverage
@@ -247,7 +247,7 @@ jobs:
         COVERAGE_FILE: coverage/.coverage-${{ matrix.os }}-python${{ matrix.python-version }}
       run: |
         python3 -m pytest --verbose --cov --cov-config=pyproject.toml --dist worksteal -x -n4
-    - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
       with:
         name: coverage-${{ matrix.os }}-python${{ matrix.python-version }}
         path: coverage
@@ -304,7 +304,7 @@ jobs:
       run: |
         python -m pytest -x --verbose --cov --cov-config=pyproject.toml
         ./share/spack/qa/validate_last_exit.ps1
-    - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
       with:
         name: coverage-windows
         path: coverage
